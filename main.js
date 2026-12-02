@@ -84,9 +84,9 @@ function statut(array)
 }
 function affichageplants(array)
 {   
+    const divcarst = document.getElementById("carts");
+    divcarst.replaceChildren();
     array.forEach(element => {
-        const divcarst = document.getElementById("carts");
-        // divcarst.replaceChildren();
         const maindiv = document.createElement("div");
         maindiv.classList.add("border");
         const divmain = document.createElement("div");
@@ -131,11 +131,13 @@ function affichageplants(array)
 
         const buttonsmodifer = document.createElement("button");
         buttonsmodifer.textContent = "Modifier";
-        buttonsmodifer.classList.add("flex-1", "bg-green-100","text-green-700", "p-2","rounded-lg");
+        buttonsmodifer.classList.add("flex-1", "bg-green-100","text-green-700", "p-2","rounded-lg","update");
+        buttonsmodifer.setAttribute("data-id",element.id);
 
         const buttonsuppreme = document.createElement("button");
         buttonsuppreme.textContent = "Suppreme";
-        buttonsuppreme.classList.add("bg-red-100","text-red-600","px-3","rounded-lg");
+        buttonsuppreme.classList.add("bg-red-100","text-red-600","px-3","rounded-lg","supremme");
+        buttonsuppreme.setAttribute("data-id",element.id);
 
         divmain.appendChild(name);
         divmain.appendChild(prix);
@@ -148,7 +150,8 @@ function affichageplants(array)
         maindiv.appendChild(divmain);
         divcarst.appendChild(maindiv);
     });
-
+    events("update",modification);
+    events("supremme",supremmeplant);
 }
 
 
@@ -234,7 +237,9 @@ function Planteornementale(array)
      
 function ajouter(name,exposition,category,quantity,price)
 {
+    
     let information = {
+        id : Date.now(),
         name : name,
         exposition : exposition,
         category : category,
@@ -246,8 +251,9 @@ function ajouter(name,exposition,category,quantity,price)
         // console.log(information.price);
         // console.log(information.quantity);
         plants.push(information);
-        // console.log(newlist);
+        // console.log(plants);
         affichageplants(plants);
+         
 
         
         
@@ -257,6 +263,8 @@ function ajouter(name,exposition,category,quantity,price)
     {
         console.log("invalide")
     }
+    // console.log(idplant);
+   
    
 
 }
@@ -317,28 +325,59 @@ function validation(formatin)
     return false;
 
 }
-
-function suppreme()
+let idplant;
+function modification(event)
 {
-    const buttons = document.querySelectorAll("button");
-    buttons.forEach(btn =>{
-        btn.addEventListener("click", (event) =>{
-        event.preventDefault();
-        const buttonsup = event.target.closest(".button_sup");
-        console.log(buttonsup);
-        if(buttonsup)
-        {
-            buttonsup.closest(".divmoyen").remove();
-
-        }
-
-    })
-
-    })
-
-
-    
+    let id = event.currentTarget.dataset.id;
+   
+    idplant = getplantbyid(id);
+    form.Namee.value = idplant.name;
+    form.expose.value = idplant.exposition;
+    form.categorie.value = idplant.category;
+    form.quantite.value = idplant.quantity;
+    form.prixuni.value = idplant.price;
 }
+
+function saveupdate()
+{
+    let plant = idplant;
+    plant.name = form.Namee.value;
+    plant.exposition = form.expose.value;
+    plant.category = form.categorie.value;
+    plant.quantity = form.quantite.value;
+    plant.price = form.prixuni.value;
+
+    affichageplants(plants);
+    idplant = null;
+
+}
+function supremmeplant(event)
+{
+    let id = event.currentTarget.dataset.id
+    let indexid = plants.findIndex(idpalnt => idpalnt.id == id);
+    if(indexid != -1)
+    {
+        plants.splice(indexid,1);
+        console.log(plants);
+        affichageplants(plants);
+        alert("plant supprimer");
+
+    }
+}
+
+function getplantbyid(id)
+{
+    return plants.find(idplant => idplant.id == id)
+}
+function events(classname , eventhend)
+{
+    let devent = document.querySelectorAll(`.${classname}`);
+    devent.forEach(element =>{
+        element.addEventListener("click", eventhend);
+    })
+
+}
+
 
 const form = document.forms["ajouter"];
 form.addEventListener("submit", (event) =>{
@@ -348,8 +387,21 @@ form.addEventListener("submit", (event) =>{
     let category = form.categorie.value;
     let quantity = form.quantite.value;
     let price = form.prixuni.value;
-    ajouter(name,exposition,category,quantity,price);
-    form.reset();
+    if(idplant)
+    {
+        if(confirm("are you sure you want update"))
+        {
+            saveupdate()
+            form.reset();
+        }
+    }
+    else
+    {
+        ajouter(name,exposition,category,quantity,price);
+        form.reset();
+
+    }
+    
 })
 
 
