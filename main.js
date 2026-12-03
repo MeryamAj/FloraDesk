@@ -15,13 +15,10 @@ function chargerDemandes()
         affichageindicateurs(plants);
         affichageplants(plants);
         recherch(plants);
-        Aromatique(plants);
-        Plantedinterieur(plants);
-        Arbrefruitier(plants);
-        Succulente(plants);
-        Planteornementale(plants);
+        filter(plants);
+        Trier(plants);
 
-        // suppreme();
+        
 
 }).catch(error =>{
         console.log(error);
@@ -95,11 +92,12 @@ function affichageplants(array)
         if(vstatut)
         {
             statut.textContent = "Disponeble";
+            statut.classList.add("bg-green-100","text-green-700","px-3","rounded-lg")
         }
         else
         {
             statut.textContent = "stock critique";
-            statut.classList.add("bg-red-100","text-red-700")
+            statut.classList.add("bg-red-100","text-red-700","px-3","rounded-lg")
         }
 
         const divpic = document.createElement("div");
@@ -139,6 +137,7 @@ function affichageplants(array)
         buttonsuppreme.classList.add("bg-red-100","text-red-600","px-3","rounded-lg","supremme");
         buttonsuppreme.setAttribute("data-id",element.id);
 
+        divmain.appendChild(statut);
         divmain.appendChild(name);
         divmain.appendChild(prix);
         divmain.appendChild(stock);
@@ -164,77 +163,75 @@ function recherch(array)
         // console.log(input);
         let plants = array.filter((element) => element.name.toLowerCase().includes(input.toLowerCase()) );
         const container = document.getElementById("carts");
-        container.innerHTML = "";
+        container.replaceChildren();
         affichageplants(plants);
 
     })
 }
-function Aromatique(array)
+
+function filter(array)
 {
-    const category = document.getElementById("categorie");
-    category.addEventListener("click",(event) =>{
-        event.preventDefault();
-        let result = array.filter((element) => element.category === "Aromatique");
-        console.log(result);
+    
+    const categ = document.getElementById("categorieee");
+    categ.addEventListener('change', (event) =>{
+        // console.log(event);
+        // console.log(event.target.value);
+        if(event.target.value === "Toutes les catégories");
+        {
+            console.log("tout")
+            const container = document.getElementById("carts");
+            container.replaceChildren();
+            affichageplants(plants);
+
+        }
+
+        let re = array.filter((element) => element.category === event.target.value );
         const container = document.getElementById("carts");
-        container.innerHTML = "";
-        affichageplants(result);
+        container.replaceChildren();
+        affichageplants(re);
+
+
+})
+}
+function Trier()
+{
+    const trier = document.getElementById("tree");
+    
+    trier.addEventListener('change' , (event) =>{
+        console.log(event.target.value);
+        if(event.target.value === "Trier : Nom A-Z")
+        {
+           plants.sort((a,b) => a.name.localeCompare(b.name));
+        }
+        else if(event.target.value === "NomZ-A")
+        {
+            plants.sort((a,b) => a.name.localeCompare(b.name)).reverse();
+        }
+        else if(event.target.value === "Prix-croissant")
+        {
+            plants.sort((a,b) => a.price - b.price);
+        }
+        else if(event.target.value === "Prix-décroissant")
+        {
+            plants.sort((a,b) => a.price - b.price).reverse();
+        }
+        else if(event.target.value === "quantité-croissan")
+        {
+            plants.sort((a,b) => a.quantity - b.quantity);
+        }
+        else if(event.target.value === "quantité-décroissant")
+        {
+            plants.sort((a,b) => a.quantity - b.quantity).reverse();
+        }
+        
+         const container = document.getElementById("carts");
+            container.replaceChildren();
+            affichageplants(plants);
+
 
     })
-}
-function Plantedinterieur(array)
-{
-    const category = document.getElementById("categorie");
-    category.addEventListener("click",(event) =>{
-        event.preventDefault();
-        let result = array.filter((element) => element.category === "Plante d'intérieur");
-        console.log(result);
-        const container = document.getElementById("carts");
-        container.innerHTML = "";
-        affichageplants(result);
 
-    })
 }
-function Arbrefruitier(array)
-{
-    const category = document.getElementById("categorie");
-    category.addEventListener("click",(event) =>{
-        event.preventDefault();
-        let result = array.filter((element) => element.category === "Arbre fruitier");
-        console.log(result);
-        const container = document.getElementById("carts");
-        container.innerHTML = "";
-        affichageplants(result);
-
-    })
-}
-function Succulente(array)
-{
-    const category = document.getElementById("categorie");
-    category.addEventListener("click",(event) =>{
-        event.preventDefault();
-        let result = array.filter((element) => element.category === "Succulente");
-        console.log(result);
-        const container = document.getElementById("carts");
-        container.innerHTML = "";
-        affichageplants(result);
-
-    })
-}
-function Planteornementale(array)
-{
-    const category = document.getElementById("categorie");
-    category.addEventListener("click",(event) =>{
-        event.preventDefault();
-        let result = array.filter((element) => element.category === "Plante ornementale");
-        console.log(result);
-        const container = document.getElementById("carts");
-        container.innerHTML = "";
-        affichageplants(result);
-
-    })
-}
-     
 function ajouter(name,exposition,category,quantity,price)
 {
     
@@ -248,25 +245,14 @@ function ajouter(name,exposition,category,quantity,price)
     }
     if(validation(information))
     {
-        // console.log(information.price);
-        // console.log(information.quantity);
+        
         plants.push(information);
-        // console.log(plants);
         affichageplants(plants);
-         
-
-        
-        
-
     }
     else
     {
         console.log("invalide")
     }
-    // console.log(idplant);
-   
-   
-
 }
 
 
@@ -321,9 +307,7 @@ function validation(formatin)
     {
         return true;
     }
-
     return false;
-
 }
 let idplant;
 function modification(event)
@@ -358,9 +342,8 @@ function supremmeplant(event)
     if(indexid != -1)
     {
         plants.splice(indexid,1);
-        console.log(plants);
         affichageplants(plants);
-        alert("plant supprimer");
+        alert("Are you sure you want delete");
 
     }
 }
