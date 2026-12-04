@@ -82,7 +82,9 @@ function statut(array)
 function affichageplants(array)
 {   
     const divcarst = document.getElementById("carts");
+    
     divcarst.replaceChildren();
+    
     array.forEach(element => {
         const maindiv = document.createElement("div");
         maindiv.classList.add("border");
@@ -254,6 +256,19 @@ function ajouter(name,exposition,category,quantity,price)
         console.log("invalide")
     }
 }
+//--------button for furmulaire---------
+const buttonajoute = document.getElementById("buttnajouter");
+const formula = document.getElementById("formaula")
+buttonajoute.addEventListener("click" , () =>{
+    formula.classList.remove("hidden")
+      
+})
+
+const buttonannuler = document.getElementById("annuler");
+buttonannuler.addEventListener("click", () =>{
+    formula.classList.add("hidden");
+})
+
 
 
 function validationname(name)
@@ -360,8 +375,6 @@ function events(classname , eventhend)
     })
 
 }
-
-
 const form = document.forms["ajouter"];
 form.addEventListener("submit", (event) =>{
     event.preventDefault();
@@ -382,7 +395,6 @@ form.addEventListener("submit", (event) =>{
     {
         ajouter(name,exposition,category,quantity,price);
         form.reset();
-
     }
     
 })
