@@ -27,9 +27,9 @@ function chargerDemandes()
 }
 chargerDemandes();
 
-function Rrfrrences(array)
+function Rrfrrences()
 {
-    let refrrence = array.length;
+    let refrrence = plants.length;
     return refrrence;
 }
 function quantitetotal(array)
@@ -56,7 +56,7 @@ function affichageindicateurs(array)
 
 
     let refrence = document.createElement("h3");
-    refrence.textContent= Rrfrrences(array);
+    refrence.textContent= Rrfrrences();
     refrence.classList.add("text-3xl","font-bold");
     let quantite = document.createElement("h3");
     quantite.textContent = quantitetotal(array);
@@ -277,6 +277,7 @@ function ajouter(name,exposition,category,quantity,price)
         
         plants.push(information);
         affichageplants(plants);
+        
     }
     else
     {
@@ -362,6 +363,8 @@ function modification(event)
     form.categorie.value = idplant.category;
     form.quantite.value = idplant.quantity;
     form.prixuni.value = idplant.price;
+
+    
 }
 
 function saveupdate()
@@ -419,6 +422,94 @@ form.addEventListener("submit", (event) =>{
     }
     
 })
+
+
+
+const cityinput = document.getElementById("city");
+cityinput.addEventListener("input", (event) =>{
+    event.preventDefault();
+    
+    let nameofcity = cityinput.value;
+    let city = document.getElementById("ville");
+    city.textContent = nameofcity;
+    meteo(nameofcity)
+
+
+})
+
+
+let listmeteo = [];
+
+
+function meteo(name)
+{
+     fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=1&language=en&format=json`).then((respons) =>
+    {
+        if(!respons.ok){
+            throw new Error(`Erreur HTTP ${respons.status}`);
+            
+        }
+        return respons.json();
+    }).then((data) =>{
+        // console.log(data)
+        listmeteo = data.results;
+       
+       let latitudee = listmeteo[0].latitude;
+       let longitudee = listmeteo[0].longitude;
+       detailsmeteo(latitudee,longitudee);
+
+
+
+
+        
+
+}).catch(error =>{
+        console.log(error);
+    });
+
+}
+
+
+
+
+
+
+
+
+
+
+let detatilsmeteo = [];
+function detailsmeteo(latitude,longitude)
+{
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,rain,wind_speed_10m`).then((respons) =>
+    {
+        if(!respons.ok){
+            throw new Error(`Erreur HTTP ${respons.status}`);
+            
+        }
+        return respons.json();
+    }).then((data) =>{
+        console.log(data)
+        detatilsmeteo = data.current;
+        console.log(detatilsmeteo);
+
+    let vent = document.getElementById("vente");
+    vent.textContent = `${detatilsmeteo.wind_speed_10m}km/h`;
+    let Ressentii = document.getElementById("ressenti");
+    Ressentii.textContent = `${detatilsmeteo.temperature_2m}°`;
+
+
+       
+        
+
+        
+
+}).catch(error =>{
+        console.log(error);
+    });
+    
+}
+
 
 
 
