@@ -151,9 +151,36 @@ function affichageplants(array)
         maindiv.appendChild(divmain);
         divcarst.appendChild(maindiv);
     });
-    events("update",modification);
-    events("supremme",supremmeplant);
+
+    buttonmodifer();
+    buttonsuppreme();
 }
+
+function buttonmodifer()
+{
+     let buttonsmodifer = document.querySelectorAll(".update");
+     buttonsmodifer.forEach((element) =>{
+        element.addEventListener("click" , (event) =>{
+        event.preventDefault();
+        modification(event);
+     })
+    })
+
+}
+
+function buttonsuppreme()
+{
+    let buttonsupprem = document.querySelectorAll(".supremme");
+    buttonsupprem.forEach((element) =>{
+        element.addEventListener("click" , (event) =>{
+            event.preventDefault();
+            supremmeplant(event);
+
+        })
+    })
+
+}
+
 
 
 function recherch(array)
@@ -367,14 +394,8 @@ function getplantbyid(id)
 {
     return plants.find(idplant => idplant.id == id)
 }
-function events(classname , eventhend)
-{
-    let devent = document.querySelectorAll(`.${classname}`);
-    devent.forEach(element =>{
-        element.addEventListener("click", eventhend);
-    })
 
-}
+
 const form = document.forms["ajouter"];
 form.addEventListener("submit", (event) =>{
     event.preventDefault();
@@ -398,5 +419,12 @@ form.addEventListener("submit", (event) =>{
     }
     
 })
+
+
+
+
+
+
+
 
 
