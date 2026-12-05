@@ -71,9 +71,9 @@ function affichageindicateurs(array)
 
 }
    
-function statut(array)
+function statute(element)
 {
-    if(array.quantity > 5)
+    if(element > 5)
     {
         return true;
     }
@@ -90,7 +90,7 @@ function affichageplants(array)
         maindiv.classList.add("border");
         const divmain = document.createElement("div");
         const statut = document.createElement("span");
-         let vstatut = element.quantity;
+         let vstatut = statute(element.quantity);
         if(vstatut)
         {
             statut.textContent = "Disponeble";
@@ -277,7 +277,7 @@ function ajouter(name,exposition,category,quantity,price)
         
         plants.push(information);
         affichageplants(plants);
-        
+           
     }
     else
     {
