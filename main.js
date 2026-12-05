@@ -203,17 +203,6 @@ function filter(array)
     
     const categ = document.getElementById("categorieee");
     categ.addEventListener('change', (event) =>{
-        // console.log(event);
-        // console.log(event.target.value);
-        if(event.target.value === "Toutes les catégories");
-        {
-            console.log("tout")
-            const container = document.getElementById("carts");
-            container.replaceChildren();
-            affichageplants(plants);
-
-        }
-
         let re = array.filter((element) => element.category === event.target.value );
         const container = document.getElementById("carts");
         container.replaceChildren();
