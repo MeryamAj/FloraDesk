@@ -353,7 +353,6 @@ function modification(event)
     form.quantite.value = idplant.quantity;
     form.prixuni.value = idplant.price;
 
-    
 }
 
 function saveupdate()
@@ -377,7 +376,7 @@ function supremmeplant(event)
     {
         plants.splice(indexid,1);
         affichageplants(plants);
-        alert("Are you sure you want delete");
+        confirm("Are you sure you want delete");
 
     }
 }
