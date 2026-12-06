@@ -27,9 +27,9 @@ function chargerDemandes()
 }
 chargerDemandes();
 
-function Rrfrrences()
+function Rrfrrences(array)
 {
-    let refrrence = plants.length;
+    let refrrence = array.length;
     return refrrence;
 }
 function quantitetotal(array)
@@ -53,10 +53,14 @@ function affichageindicateurs(array)
     const divrefrence = document.getElementById("referee");
     const divquantiti = document.getElementById("divquantite");
     const divprix = document.getElementById("prixt");
+    divrefrence.replaceChildren();
+    divquantiti.replaceChildren();
+    divprix.replaceChildren();
+
 
 
     let refrence = document.createElement("h3");
-    refrence.textContent= Rrfrrences();
+    refrence.textContent= Rrfrrences(array);
     refrence.classList.add("text-3xl","font-bold");
     let quantite = document.createElement("h3");
     quantite.textContent = quantitetotal(array);
@@ -265,6 +269,7 @@ function ajouter(name,exposition,category,quantity,price)
     {
         
         plants.push(information);
+        affichageindicateurs(plants);
         affichageplants(plants);
            
     }
@@ -326,7 +331,7 @@ function validationquantite(quantite)
 }
 function validationprix(prix)
 {
-    let regex = /^\d+$/;
+    let regex = /^\d+(\.\d+)?$/;
     if(regex.test(prix))
     {
         return true;
@@ -374,9 +379,14 @@ function supremmeplant(event)
     let indexid = plants.findIndex(idpalnt => idpalnt.id == id);
     if(indexid != -1)
     {
-        confirm("Are you sure you want delete");
-        plants.splice(indexid,1);
-        affichageplants(plants);
+        if(confirm("Are you sure you want delete"))
+        {
+             plants.splice(indexid,1);
+             affichageindicateurs(plants);
+             affichageplants(plants);
+
+        }
+       
         
 
     }
@@ -440,7 +450,7 @@ function meteo(name)
         }
         return respons.json();
     }).then((data) =>{
-        // console.log(data)
+        console.log(data)
         listmeteo = data.results;
        
        let latitudee = listmeteo[0].latitude;
@@ -478,20 +488,15 @@ function detailsmeteo(latitude,longitude)
         }
         return respons.json();
     }).then((data) =>{
-        console.log(data)
+        
         detatilsmeteo = data.current;
-        console.log(detatilsmeteo);
-
+        
     let vent = document.getElementById("vente");
     vent.textContent = `${detatilsmeteo.wind_speed_10m}km/h`;
     let Ressentii = document.getElementById("ressenti");
     Ressentii.textContent = `${detatilsmeteo.temperature_2m}°`;
 
-
-       
-        
-
-        
+ 
 
 }).catch(error =>{
         console.log(error);
