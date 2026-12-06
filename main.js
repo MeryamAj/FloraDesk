@@ -374,9 +374,10 @@ function supremmeplant(event)
     let indexid = plants.findIndex(idpalnt => idpalnt.id == id);
     if(indexid != -1)
     {
+        confirm("Are you sure you want delete");
         plants.splice(indexid,1);
         affichageplants(plants);
-        confirm("Are you sure you want delete");
+        
 
     }
 }
