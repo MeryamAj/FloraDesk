@@ -450,17 +450,13 @@ function meteo(name)
         }
         return respons.json();
     }).then((data) =>{
-        console.log(data)
+
         listmeteo = data.results;
        
        let latitudee = listmeteo[0].latitude;
        let longitudee = listmeteo[0].longitude;
        detailsmeteo(latitudee,longitudee);
 
-
-
-
-        
 
 }).catch(error =>{
         console.log(error);
